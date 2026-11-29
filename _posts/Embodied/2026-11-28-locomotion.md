@@ -1,10 +1,10 @@
 ---
 
 layout: post
-title: 四足运动
+title: 从机器狗走路看运动协调
 category: 技术
 tags: MachineLearning
-keywords: deepresearch deepsearch
+keywords: locomotion
 
 ---
 
@@ -26,6 +26,8 @@ keywords: deepresearch deepsearch
 
 
 ## 简介
+
+AI is excellent at answering questions. But a beginner's real problem is not failing to find answers; it is not knowing what to ask, and in what order. Concepts have dependencies. If you cannot read a gait diagram, you cannot diagnose your own robot's gait. If you have not experienced the limits of open-loop control firsthand, you cannot feel why reinforcement learning is needed. Which concept to place before which, where to make you fail on purpose: this design of the order is half of education(这种顺序的设计是教育的一半), and it comes from the experience of someone who walked the road first and got lost on it. The power of a book as a medium lies not in the amount of information but in this structure(书籍作为一种媒介的力量，不在于信息量的多寡，而在于这种结构). Individual answers, AI gives faster. But the map of the journey is still drawn by the person who walked it first.
 
 正逆运动学与动力学 + 规划 + 反馈控制 。
 
