@@ -29,7 +29,7 @@ keywords: locomotion
 
 AI is excellent at answering questions. But a beginner's real problem is not failing to find answers; it is not knowing what to ask, and in what order. Concepts have dependencies. If you cannot read a gait diagram, you cannot diagnose your own robot's gait. If you have not experienced the limits of open-loop control firsthand, you cannot feel why reinforcement learning is needed. Which concept to place before which, where to make you fail on purpose: this design of the order is half of education(这种顺序的设计是教育的一半), and it comes from the experience of someone who walked the road first and got lost on it. The power of a book as a medium lies not in the amount of information but in this structure(书籍作为一种媒介的力量，不在于信息量的多寡，而在于这种结构). Individual answers, AI gives faster. But the map of the journey is still drawn by the person who walked it first.
 
-正逆运动学与动力学 + 规划 + 反馈控制 。
+正逆运动学与动力学 + 规划 + 反馈控制 。足式行走可以理解为各足端在支撑相(stance)和摆动相(swing) 之间周期性交替的过程。
 
 四足机器人视角
 1. 运动学，通过改变四条腿足端的位置，来改变机器人机身的位置和姿态。比如机身到了这个位姿，四条腿分别要弯成什么样？
@@ -171,3 +171,12 @@ $$
 比如 机器狗准备抬起右前脚，此时机身已经有点向右倾。
 1. model-based control, 先估计机身的倾角和角速度，再算需要多大的纠偏力矩，把任务分给着地的脚，最后用各腿的 $J^\mathsf{T}F$ 换成关节力矩。这里每一步都有明确含义。即便如此，四脚怎样分力也可能有多组可行解，还要给定目标和约束，例如希望机身保持水平、脚底不打滑、各腿出力变化平缓。
 2. learning-based control, 训练时，网络从专家示范中模仿动作，或者在仿真里通过奖励学习保持平衡。执行时，它根据机身倾角、角速度、关节状态等观测，直接给出接下来一小段的关节目标。
+   1. 当机器人动力学模型不完备、环境高度复杂多变、接触力于摩擦特性难以精确建模时，传统基于模型的控制方法往往难以实现可靠地泛化。此时，学习和数据驱动的控制方法为具身智能系统提供了强大补充：通过从海量交互数据中自动学习“从状态到动作”的映射关系，或学习关键模块（如动力学模型、接触模型、落足策略等），系统能获得远超手工建模的适应性和泛化能力。
+
+学习控制中最常见的数学表述是参数化策略函数
+$$
+u[k] = \pi_{\theta}(o[k])
+$$
+1. o[k] 为时刻k 的观测（可直接包含原始图像、点云、或多模态感知特征）
+2. u[k] 为控制输出（如关节力矩或末端速度）
+3. $\pi_{\theta}$ 为带参数 $\theta$ 的策略（通常由机器学习、深度神经网络、transformer 或扩散模型是实现）
