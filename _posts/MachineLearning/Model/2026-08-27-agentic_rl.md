@@ -403,6 +403,10 @@ Agent 任务的环境核心是沙箱——一个隔离的执行环境，policy �
 
 由于真实网页经常变动，导致相同 Query 在不同时间的搜索结果不一致，这严重破坏了强化学习的马尔可夫决策过程（MDP）假设。为此，Alibaba 通义团队开发了 WebShaper，将海量Wikipedia 转化为静态且结构化的离线搜索环境；同时利用 AgentFounder 自动生成具有极高难度（PhD-level）的合成查询和基准答案。这种合成环境的确定性使得模型在多次 Rollout 时的动作与奖励映射关系绝对稳定。
 
+**为什么 RL 需要看轨迹：看指标够不够**？一个 agent 用 100 次搜索找到了关键文件，另一个 agent 只用了 10 次就完成了同样的任务。假设最终测试都通过，那么两条 trajectory 获得的 reward 完全相同。但显然，第二种行为更加高效。多出来的 90 次搜索并没有带来额外的收益，只是在消耗计算资源和 token budget。这也是 reward-only training 容易出现的一个问题：**只要最终结果满足 reward 条件，中间行为的效率和质量就不一定能得到有效约束**。PS：是不是也是reward 覆盖度不够全面导致的。
+
+
+
 ## 工程
 
 [Molt 设计解读](https://mp.weixin.qq.com/s/5NE9W307aGjxDoyleG_wOw)Molt 的定位是：能看懂、改得动、又不在规模上妥协的 LLM RL 训推框架。12K 行 Python, 55 个文件, PyTorch-native, Apache 2.0 — NVIDIA 出品。

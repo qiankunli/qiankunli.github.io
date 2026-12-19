@@ -11,6 +11,50 @@ keywords: agent software
 
 ## 简介（未完成）
 
+Agent-User Interaction Protocol（AG-UI） 和 Generative UI Specification（A2UI、MCP-UI ）
+
+## AG-UI
+
+[ag-ui](https://github.com/ag-ui-protocol/ag-ui)
+
+![](/public/upload/machine/ag_ui.png)
+
+1.  Event-Driven Communication. the agent emits typed events, and any client can render them, no matter which framework built the agent. 
+2. transport-agnostic,AG-UI doesn’t mandate how events are delivered, supporting various transport mechanisms including Server-Sent Events (SSE), webhooks, WebSockets, and more. This flexibility lets developers choose the transport that best fits their architecture.
+
+
+The Agent User Interaction Protocol uses a streaming event-based architecture. Events are the fundamental units of communication between agents and frontends, enabling real-time, structured interaction. 四类关键事件：
+1. 生命周期, RUN_STARTED/RUN_FINISHED/RUN_ERROR; STEP_STARTED/STEP_FINISHED
+2. 文本消息, TEXT_MESSAGE_START/TEXT_MESSAGE_CONTENT/TEXT_MESSAGE_END
+3. 工具调用, TOOL_CALL_START/TOOL_CALL_ARGS/TOOL_CALL_END
+4. 状态同步, STATE_SNAPSHOT/STATE_DELTA/MESSAGES_SNAPSHOT
+5. 自定义, RAW/CUSTOM
+
+```
+Thread
+ ├── Run[]
+  └── Message[]
+        ├── AssistantMessage
+        ├── ToolMessage
+        ├── ReasoningMessage
+        ├── AssistantMessage
+        └── ActivityMessage
+```
+
+![](/public/upload/machine/ag_ui_works.png)
+
+```
+interface BaseEvent {
+  type: EventType
+  timestamp?: number
+  rawEvent?: any
+}
+
+run(input: RunAgentInput) -> Observable<BaseEvent>
+```
+
+AG-UI 标准化了 Agent 与用户侧应用之间的交互语义，具体的用户界面模型和渲染方式仍由应用负责。
+
 ## A2UI
 
 [从Agent视角看A2UI：智能体终于学会了用界面"说话"](https://mp.weixin.qq.com/s/-KZ_LmQ_s29HeEZAi24yAw)
